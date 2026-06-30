@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Паспорт артефакта · Витой штиль</title>
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            padding: 1.5rem;
+            background-image: radial-gradient(circle at 20% 30%, #2a1e1a 0%, #0b0a0a 80%);
+        }
+
+        .artifact-card {
+            max-width: 480px;
+            width: 100%;
+            background: #1a1513;
+            border: 2px solid #b59a7a;
+            border-radius: 3rem 1.5rem 3rem 1.5rem;
+            padding: 2rem 1.5rem 2.2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 0 1px #6b4f3a inset, 0 0 20px #7f5e3f55;
+            transition: transform 0.2s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        .artifact-card:hover {
+            transform: scale(1.01);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid #b59a7a;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.3rem 0;
+        }
+
+        .header h1 {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.9rem;
+            letter-spacing: 2px;
+            color: #e5d3b5;
+            text-shadow: 0 0 6px #c9a87c;
+            font-weight: 400;
+            word-break: break-word;
+        }
+
+        .header .badge {
+            background: #2f231d;
+            color: #dac09a;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid #896f54;
+            box-shadow: 0 0 8px #a5835e33;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .owner-section {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+            background: #0f0c0b;
+            padding: 0.8rem 1rem 0.8rem 0.8rem;
+            border-radius: 4rem 2rem 2rem 4rem;
+            border: 1px solid #6b4f3a;
+            box-shadow: inset 0 0 14px #1f130e;
+        }
+
+        .avatar-frame {
+            width: 80px;
+            height: 80px;
+            min-width: 80px;
+            border-radius: 50%;
+            background: #35281f;
+            border: 3px solid #b59a7a;
+            overflow: hidden;
+            box-shadow: 0 0 20px #b88d5f66;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .owner-info {
+            flex: 1;
+        }
+
+        .owner-info .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a7896b;
+        }
+
+        .owner-info .name {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.7rem;
+            color: #f0e0c7;
+            line-height: 1.1;
+            text-shadow: 0 0 10px #b78d5f55;
+            word-break: break-word;
+        }
+
+        .owner-info .sub {
+            font-size: 0.8rem;
+            color: #b59678;
+            letter-spacing: 1px;
+        }
+
+        .artifact-title {
+            background: #241e1b;
+            padding: 0.8rem 1rem;
+            border-radius: 2rem 0.5rem 2rem 0.5rem;
+            border-left: 4px solid #c9a87c;
+            margin-bottom: 1.5rem;
+            box-shadow: inset 0 2px 8px #0f0b09;
+        }
+
+        .artifact-title h2 {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 2rem;
+            color: #e7d2b0;
+            letter-spacing: 3px;
+            text-shadow: 0 0 8px #b38854;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .artifact-title .sub-line {
+            font-size: 0.8rem;
+            color: #bb9d81;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-top: 1px dashed #6b4f3a;
+            padding-top: 0.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .lore-box {
+            background: #14100e;
+            padding: 1.2rem 1rem;
+            border-radius: 1.5rem 0.5rem 1.5rem 0.5rem;
+            border: 1px solid #5d4534;
+            margin-bottom: 1.8rem;
+            box-shadow: inset 0 0 30px #0a0706;
+        }
+
+        .lore-box p {
+            color: #dacbbd;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            text-shadow: 0 1px 2px #00000088;
+        }
+
+        .lore-box strong {
+            color: #e5caab;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .lore-box .highlight {
+            color: #dbb68c;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.1rem;
+            padding: 0 4px;
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            background: #1f1815;
+            padding: 0.8rem 1rem;
+            border-radius: 3rem 1rem 1rem 1rem;
+            border-left: 6px solid #b59a7a;
+            box-shadow: 0 2px 6px #0b0806;
+        }
+
+        .feature-icon {
+            font-size: 1.6rem;
+            line-height: 1;
+            filter: drop-shadow(0 0 6px #b38b5f);
+        }
+
+        .feature-text {
+            color: #d4bfab;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .feature-text strong {
+            color: #f0d7b8;
+            font-weight: 600;
+        }
+
+        .feature-text .accent {
+            color: #dbb68c;
+            font-weight: 500;
+        }
+
+        /* Блок для QR — теперь пустая заглушка, куда вы вставите свой код */
+        .qr-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0d0a08;
+            padding: 0.6rem 1rem 0.6rem 1.5rem;
+            border-radius: 4rem 1rem 1rem 4rem;
+            border: 2px dashed #8b6e52;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.5rem;
+            min-height: 90px;
+            transition: border 0.2s;
+        }
+
+        .qr-placeholder .qr-slot {
+            width: 80px;
+            height: 80px;
+            background: #1e1713;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #5d4534;
+            color: #7a6555;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            padding: 0.2rem;
+            box-shadow: inset 0 0 20px #0a0706;
+            font-weight: 300;
+            line-height: 1.3;
+        }
+
+        .qr-placeholder .qr-slot span {
+            display: block;
+        }
+
+        .qr-placeholder .qr-label {
+            color: #bca586;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        .qr-placeholder .qr-label span {
+            display: block;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.2rem;
+            color: #ebd5b3;
+            letter-spacing: 1px;
+        }
+
+        .qr-placeholder .qr-label .small {
+            font-size: 0.6rem;
+            opacity: 0.7;
+        }
+
+        .footer-note {
+            margin-top: 1.8rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7a6555;
+            letter-spacing: 3px;
+            border-top: 1px solid #3d2e22;
+            padding-top: 1rem;
+            text-transform: uppercase;
+        }
+
+        .footer-note i {
+            font-style: normal;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 0.9rem;
+            color: #b29071;
+        }
+
+        @media (max-width: 420px) {
+            .artifact-card { padding: 1.2rem; }
+            .header h1 { font-size: 1.5rem; }
+            .owner-info .name { font-size: 1.4rem; }
+            .avatar-frame { width: 64px; height: 64px; min-width: 64px; }
+            .artifact-title h2 { font-size: 1.6rem; }
+            .qr-placeholder { flex-direction: row; justify-content: center; }
+            .qr-placeholder .qr-label { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="artifact-card">
+        <!-- шапка -->
+        <div class="header">
+            <h1>⚔️ Паспорт</h1>
+            <span class="badge">Артефакт · класс A</span>
+        </div>
+
+        <!-- владелец + фото -->
+        <div class="owner-section">
+            <div class="avatar-frame">
+                <!-- ЗАМЕНИТЕ src на ссылку на ваше фото -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%233d2b1f'/%3E%3Ccircle cx='50' cy='40' r='20' fill='%23ac8b6f'/%3E%3Ccircle cx='40' cy='34' r='3' fill='%23221a15'/%3E%3Ccircle cx='60' cy='34' r='3' fill='%23221a15'/%3E%3Cpath d='M35 55 Q50 68 65 55' stroke='%235d3f2b' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="Фото владельца" />
+            </div>
+            <div class="owner-info">
+                <div class="label">Владелец</div>
+                <div class="name">Наталья Сипайло</div>
+                <div class="sub">★  действующий маг</div>
+            </div>
+        </div>
+
+        <!-- название артефакта -->
+        <div class="artifact-title">
+            <h2>Витой штиль</h2>
+            <div class="sub-line">кольцо-напарник · сталь + медь</div>
+        </div>
+
+        <!-- лор -->
+        <div class="lore-box">
+            <p>
+                <strong>«Путь ветра»</strong> — в твоей школе меча ученик сам скручивал медную проволоку, 
+                пока пальцы не стирались в кровь. Узел косички стал символом гибкости в бою.
+                <br /><br />
+                <span class="highlight">🌀</span> Когда враг наносит удар, кольцо вибрирует, 
+                предупреждая об опасности. Но главная фишка в том, что у тебя есть напарник 
+                <strong>(или Цумэ)</strong>, и у него точно такое же кольцо. 
+                Если один из вас в опасности, медь на руке другого начинает сдавливать палец, 
+                как будто кто-то держит за руку. <strong>Ты связан с ним не хуже, чем чакрой.</strong>
+            </p>
+        </div>
+
+        <!-- фишки -->
+        <div class="feature-grid">
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text"><strong>Вибропредупреждение</strong> — кольцо дрожит при угрозе, давая фору в бою.</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🤝</div>
+                <div class="feature-text"><strong>Связь напарников</strong> — если твой Цумэ в беде, медь сжимает палец, сигнализируя о тревоге.</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🌀</div>
+                <div class="feature-text"><strong>Чакра-подобная</strong> связь, не уступающая дзюцу. <span class="accent">«Витой штиль»</span> всегда с тобой.</div>
+            </div>
+        </div>
+
+        <!-- Блок для QR-кода (пустая заглушка) -->
+        <div class="qr-placeholder">
+            <div class="qr-slot">
+                <span>⚡<br />ваш QR</span>
+            </div>
+            <div class="qr-label">
+                <span>✦ сгенерируйте</span>
+                <span class="small">и вставьте сюда</span>
+                <span class="small" style="margin-top:2px;">ссылка на эту страницу</span>
+            </div>
+        </div>
+
+        <!-- подвал -->
+        <div class="footer-note">
+            <i>«Ветви одного дерева»</i>  ·  печать школы ветра
+        </div>
+    </div>
+</body>
+</html>
